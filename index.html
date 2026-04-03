@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PadhoBadho Delhi | #1 Home Tuition Agency in Delhi</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #0F3D91;
+  --primary-mid: #1A56C4;
+  --primary-light: #EEF4FF;
+  --accent: #FF6B00;
+  --accent-light: #FFF4EC;
+  --green: #16A34A;
+  --white: #FFFFFF;
+  --bg: #F8FAFF;
+  --card: #FFFFFF;
+  --border: #E2E8F0;
+  --text: #0F172A;
+  --muted: #64748B;
+  --shadow-sm: 0 2px 12px rgba(15,61,145,0.08);
+  --shadow-md: 0 8px 32px rgba(15,61,145,0.13);
+  --shadow-lg: 0 20px 60px rgba(15,61,145,0.18);
+  --r: 18px;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Outfit',sans-serif; color:var(--text); background:var(--white); overflow-x:hidden; line-height:1.6; }
+
+/* ========== NAVBAR ========== */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  background:rgba(255,255,255,0.97); backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 5%; height:68px; transition:box-shadow .3s;
+}
+nav.scrolled { box-shadow:var(--shadow-md); }
+.nav-logo { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.5rem; font-weight:900; color:var(--primary); text-decoration:none; display:flex; align-items:center; gap:8px; }
+.nav-logo .dot { color:var(--accent); }
+.nav-logo .tag { font-size:.7rem; font-weight:700; background:var(--accent); color:#fff; padding:2px 8px; border-radius:50px; vertical-align:middle; }
+.nav-menu { display:flex; gap:2.2rem; list-style:none; align-items:center; }
+.nav-menu a { text-decoration:none; color:var(--muted); font-size:.9rem; font-weight:600; transition:color .2s; }
+.nav-menu a:hover { color:var(--primary); }
+.nav-cta { background:var(--primary) !important; color:#fff !important; padding:9px 24px; border-radius:50px; transition:all .2s !important; box-shadow:0 4px 14px rgba(15,61,145,0.25); }
+.nav-cta:hover { background:var(--primary-mid) !important; transform:translateY(-1px); box-shadow:0 6px 20px rgba(15,61,145,0.35) !important; }
+.burger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+.burger span { width:22px; height:2px; background:var(--primary); border-radius:2px; display:block; transition:.3s; }
+
+/* ========== HERO ========== */
+#home {
+  min-height:100vh;
+  background:linear-gradient(140deg, #071D4E 0%, #0F3D91 35%, #1A56C4 65%, #0F52A0 100%);
+  display:flex; align-items:center;
+  padding:90px 5% 70px;
+  position:relative; overflow:hidden;
+}
+.hero-bg-circle1 { position:absolute; top:-120px; right:-80px; width:600px; height:600px; background:radial-gradient(circle, rgba(255,107,0,0.12) 0%, transparent 65%); border-radius:50%; pointer-events:none; }
+.hero-bg-circle2 { position:absolute; bottom:-160px; left:-100px; width:700px; height:700px; background:radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 65%); border-radius:50%; pointer-events:none; }
+.hero-wrap { max-width:1100px; margin:0 auto; width:100%; display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; z-index:1; position:relative; }
+.hero-left { animation:fadeUp .8s ease forwards; }
+.hero-pill { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25); color:#fff; padding:7px 18px; border-radius:50px; font-size:.8rem; font-weight:600; margin-bottom:1.5rem; backdrop-filter:blur(8px); }
+.hero-pill::before { content:'🎓'; font-size:.95rem; }
+.hero-h1 { font-family:'Plus Jakarta Sans',sans-serif; font-size:clamp(2.2rem,4.5vw,3.4rem); font-weight:900; color:#fff; line-height:1.1; margin-bottom:1.2rem; }
+.hero-h1 .hl { color:#FFD166; position:relative; display:inline-block; }
+.hero-h1 .hl::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:3px; background:#FFD166; border-radius:2px; }
+.hero-p { font-size:1rem; color:rgba(255,255,255,0.82); line-height:1.8; margin-bottom:2rem; max-width:480px; }
+.hero-btns { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2.5rem; }
+.btn-hero-primary { background:var(--accent); color:#fff; padding:14px 30px; border-radius:50px; font-weight:700; font-size:.97rem; text-decoration:none; border:none; cursor:pointer; box-shadow:0 6px 24px rgba(255,107,0,0.4); transition:all .25s; display:inline-flex; align-items:center; gap:8px; font-family:'Outfit',sans-serif; }
+.btn-hero-primary:hover { transform:translateY(-2px); box-shadow:0 10px 32px rgba(255,107,0,0.55); }
+.btn-hero-outline { background:transparent; color:#fff; padding:14px 30px; border-radius:50px; font-weight:600; font-size:.97rem; text-decoration:none; border:2px solid rgba(255,255,255,0.4); cursor:pointer; transition:all .25s; backdrop-filter:blur(8px); font-family:'Outfit',sans-serif; }
+.btn-hero-outline:hover { background:rgba(255,255,255,0.12); transform:translateY(-2px); }
+.hero-stats { display:flex; gap:1.2rem; flex-wrap:wrap; }
+.hstat { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.18); border-radius:14px; padding:14px 20px; text-align:center; backdrop-filter:blur(8px); }
+.hstat-n { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.6rem; font-weight:900; color:#FFD166; display:block; }
+.hstat-l { font-size:.72rem; color:rgba(255,255,255,0.78); font-weight:500; }
+.hero-right { display:flex; flex-direction:column; gap:1rem; animation:fadeUp .8s .2s ease both; }
+.hero-card { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:var(--r); padding:1.4rem 1.6rem; backdrop-filter:blur(12px); display:flex; align-items:center; gap:1rem; transition:all .3s; }
+.hero-card:hover { background:rgba(255,255,255,0.18); transform:translateX(6px); }
+.hero-card-icon { font-size:2rem; width:52px; height:52px; background:rgba(255,255,255,0.12); border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.hero-card h4 { font-size:.95rem; font-weight:700; color:#fff; margin-bottom:.2rem; }
+.hero-card p { font-size:.8rem; color:rgba(255,255,255,0.75); }
+
+/* ========== COMMON ========== */
+.section { padding:88px 5%; }
+.container { max-width:1100px; margin:0 auto; }
+.sec-badge { display:inline-block; background:var(--primary-light); color:var(--primary); padding:5px 16px; border-radius:50px; font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.6px; margin-bottom:.9rem; }
+.sec-h { font-family:'Plus Jakarta Sans',sans-serif; font-size:clamp(1.7rem,3.5vw,2.5rem); font-weight:900; line-height:1.18; margin-bottom:.8rem; color:var(--text); }
+.sec-h span { color:var(--primary); }
+.sec-p { font-size:.97rem; color:var(--muted); line-height:1.78; max-width:540px; }
+.sec-center { text-align:center; margin-bottom:3.5rem; }
+.sec-center .sec-p { margin:0 auto; }
+
+/* ========== ABOUT ========== */
+#about { background:var(--bg); }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+.about-visual { background:linear-gradient(140deg,var(--primary) 0%,var(--primary-mid) 100%); border-radius:28px; padding:3rem; color:#fff; box-shadow:var(--shadow-lg); position:relative; overflow:hidden; }
+.about-visual::after { content:'📚'; position:absolute; font-size:9rem; bottom:-30px; right:-20px; opacity:.08; pointer-events:none; }
+.about-visual h3 { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.65rem; font-weight:900; margin-bottom:.8rem; }
+.about-visual > p { font-size:.93rem; line-height:1.8; opacity:.88; margin-bottom:1.5rem; }
+.ck-list { display:flex; flex-direction:column; gap:.75rem; }
+.ck { display:flex; align-items:center; gap:10px; font-size:.88rem; }
+.ck-dot { width:22px; height:22px; background:rgba(255,255,255,0.18); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.72rem; flex-shrink:0; }
+.about-text .sec-h { margin-bottom:1rem; }
+.about-text > p { font-size:.94rem; color:var(--muted); line-height:1.8; margin-bottom:.9rem; }
+.about-cards { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.8rem; }
+.acard { background:var(--white); border:1.5px solid var(--border); border-radius:var(--r); padding:1.2rem; text-align:center; transition:all .25s; box-shadow:var(--shadow-sm); }
+.acard:hover { border-color:var(--primary); transform:translateY(-3px); box-shadow:var(--shadow-md); }
+.acard-icon { font-size:1.8rem; margin-bottom:.5rem; }
+.acard h4 { font-size:.85rem; font-weight:700; color:var(--primary); margin-bottom:.2rem; }
+.acard p { font-size:.76rem; color:var(--muted); }
+
+/* ========== SERVICES ========== */
+#services { background:var(--white); }
+.svc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(265px,1fr)); gap:1.5rem; }
+.svc { background:var(--white); border:1.5px solid var(--border); border-radius:22px; padding:2rem; position:relative; overflow:hidden; transition:all .3s; cursor:default; }
+.svc::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--primary),var(--accent)); transform:scaleX(0); transform-origin:left; transition:transform .35s; }
+.svc:hover { border-color:var(--primary-light); transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+.svc:hover::before { transform:scaleX(1); }
+.svc-emoji { font-size:2.6rem; margin-bottom:1rem; display:block; }
+.svc h3 { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.05rem; font-weight:800; margin-bottom:.5rem; }
+.svc p { font-size:.85rem; color:var(--muted); line-height:1.65; }
+.svc-badge { display:inline-block; background:var(--primary-light); color:var(--primary); padding:4px 14px; border-radius:50px; font-size:.78rem; font-weight:700; margin-top:.9rem; }
+
+/* ========== WHY ========== */
+#why { background:linear-gradient(140deg,#071D4E 0%,#0F3D91 100%); }
+#why .sec-badge { background:rgba(255,255,255,0.14); color:#fff; }
+#why .sec-h { color:#fff; }
+#why .sec-h span { color:#FFD166; }
+#why .sec-p { color:rgba(255,255,255,0.75); }
+.why-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.4rem; }
+.why-c { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:20px; padding:2rem 1.6rem; text-align:center; transition:all .3s; backdrop-filter:blur(10px); }
+.why-c:hover { background:rgba(255,255,255,0.15); transform:translateY(-5px); }
+.why-icon { font-size:2.2rem; margin-bottom:.9rem; }
+.why-c h3 { font-family:'Plus Jakarta Sans',sans-serif; font-size:1rem; font-weight:800; color:#fff; margin-bottom:.45rem; }
+.why-c p { font-size:.83rem; color:rgba(255,255,255,0.75); line-height:1.65; }
+
+/* ========== HOW IT WORKS ========== */
+#how { background:var(--bg); }
+.steps { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; position:relative; }
+.steps::before { content:''; position:absolute; top:40px; left:12%; right:12%; height:2px; background:linear-gradient(90deg,var(--primary),var(--accent)); z-index:0; }
+.step { text-align:center; position:relative; z-index:1; }
+.step-num { width:80px; height:80px; background:linear-gradient(135deg,var(--primary) 0%,var(--primary-mid) 100%); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1.2rem; font-family:'Plus Jakarta Sans',sans-serif; font-size:1.6rem; font-weight:900; color:#fff; box-shadow:0 8px 24px rgba(15,61,145,0.3); border:4px solid #fff; }
+.step h3 { font-family:'Plus Jakarta Sans',sans-serif; font-size:1rem; font-weight:800; margin-bottom:.4rem; }
+.step p { font-size:.83rem; color:var(--muted); line-height:1.6; }
+
+/* ========== INQUIRY FORMS ========== */
+#inquiry { background:var(--white); }
+.tabs { display:flex; gap:1rem; justify-content:center; margin-bottom:2.8rem; flex-wrap:wrap; }
+.tab-btn { padding:11px 32px; border-radius:50px; border:2px solid var(--primary); background:#fff; color:var(--primary); font-weight:700; font-size:.9rem; cursor:pointer; transition:all .2s; font-family:'Outfit',sans-serif; }
+.tab-btn.active, .tab-btn:hover { background:var(--primary); color:#fff; box-shadow:0 4px 16px rgba(15,61,145,0.25); }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+.form-wrap { background:var(--white); border-radius:28px; padding:2.8rem; max-width:760px; margin:0 auto; box-shadow:var(--shadow-lg); border:1.5px solid var(--border); }
+.form-wrap h2 { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.6rem; font-weight:900; color:var(--primary); margin-bottom:.3rem; }
+.form-wrap .fsub { font-size:.88rem; color:var(--muted); margin-bottom:1.8rem; }
+.f-note { background:var(--primary-light); border-left:4px solid var(--primary); border-radius:0 12px 12px 0; padding:.9rem 1.2rem; font-size:.83rem; color:var(--primary); margin-bottom:1.8rem; line-height:1.65; }
+.f-note strong { font-weight:700; }
+.fg { margin-bottom:1rem; }
+.fg label { display:block; font-size:.8rem; font-weight:700; color:var(--text); margin-bottom:.4rem; letter-spacing:.2px; }
+.fg input, .fg select, .fg textarea { width:100%; padding:11px 15px; border:1.5px solid var(--border); border-radius:10px; font-size:.9rem; font-family:'Outfit',sans-serif; color:var(--text); background:#fff; outline:none; transition:border-color .2s,box-shadow .2s; }
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(15,61,145,0.09); }
+.fg textarea { resize:vertical; min-height:90px; }
+.fg-2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.fg-2 .fg { margin-bottom:0; }
+.cb-wrap { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.4rem; }
+.cb { display:flex; align-items:center; gap:5px; font-size:.83rem; cursor:pointer; background:var(--bg); border:1px solid var(--border); padding:5px 12px; border-radius:50px; transition:all .2s; }
+.cb:hover { border-color:var(--primary); background:var(--primary-light); }
+.cb input[type=checkbox] { accent-color:var(--primary); width:14px; height:14px; }
+.f-submit { width:100%; padding:15px; margin-top:.8rem; background:linear-gradient(135deg,var(--primary) 0%,var(--primary-mid) 100%); color:#fff; border:none; border-radius:14px; font-size:1rem; font-weight:700; font-family:'Outfit',sans-serif; cursor:pointer; transition:all .25s; box-shadow:0 4px 18px rgba(15,61,145,0.3); letter-spacing:.2px; }
+.f-submit:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(15,61,145,0.42); }
+.f-success { display:none; background:#F0FDF4; border:1px solid #86EFAC; border-radius:12px; padding:1rem 1.4rem; color:var(--green); font-weight:600; text-align:center; margin-top:1rem; font-size:.93rem; }
+
+/* ========== CONTACT ========== */
+#contact { background:var(--bg); }
+.contact-wrap { display:grid; grid-template-columns:1fr 1.4fr; gap:3rem; align-items:start; }
+.contact-left h3 { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.45rem; font-weight:900; margin-bottom:1.4rem; }
+.ci { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.1rem; padding:1.1rem; background:var(--white); border-radius:14px; border:1.5px solid var(--border); transition:all .2s; }
+.ci:hover { border-color:var(--primary); box-shadow:var(--shadow-sm); }
+.ci-icon { width:46px; height:46px; background:var(--primary-light); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; }
+.ci-text h4 { font-size:.82rem; font-weight:700; color:var(--primary); margin-bottom:.2rem; }
+.ci-text p { font-size:.9rem; font-weight:600; color:var(--text); }
+.ci-text span { font-size:.77rem; color:var(--muted); }
+.wa-cta { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:14px; background:#25D366; color:#fff; border:none; border-radius:14px; font-size:.97rem; font-weight:700; font-family:'Outfit',sans-serif; cursor:pointer; text-decoration:none; transition:all .25s; box-shadow:0 4px 18px rgba(37,211,102,0.3); margin-top:.8rem; }
+.wa-cta:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(37,211,102,0.45); }
+.contact-right { background:var(--white); border-radius:24px; padding:2.2rem; box-shadow:var(--shadow-md); border:1.5px solid var(--border); }
+.contact-right h3 { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.3rem; font-weight:900; color:var(--primary); margin-bottom:1.5rem; }
+
+/* ========== FOOTER ========== */
+footer { background:#050F2B; color:rgba(255,255,255,0.78); padding:56px 5% 28px; }
+.footer-top { display:grid; grid-template-columns:1.8fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+.f-logo { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.5rem; font-weight:900; color:#fff; margin-bottom:.8rem; }
+.f-logo span { color:var(--accent); }
+.f-brand-p { font-size:.85rem; line-height:1.78; opacity:.68; margin-bottom:1rem; }
+.f-tagline { font-size:.88rem; font-weight:600; color:#FFD166; }
+.f-col h4 { font-size:.92rem; font-weight:700; color:#fff; margin-bottom:1rem; }
+.f-col ul { list-style:none; }
+.f-col li { margin-bottom:.55rem; }
+.f-col a { text-decoration:none; color:rgba(255,255,255,0.58); font-size:.85rem; transition:color .2s; }
+.f-col a:hover { color:#fff; }
+.footer-bottom { border-top:1px solid rgba(255,255,255,0.09); padding-top:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+.footer-bottom p { font-size:.78rem; opacity:.5; }
+
+/* ========== FLOATING WA ========== */
+.fw { position:fixed; bottom:28px; right:28px; background:#25D366; color:#fff; width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.6rem; text-decoration:none; z-index:999; box-shadow:0 6px 24px rgba(37,211,102,0.42); animation:waPulse 2.5s infinite; transition:transform .2s; }
+.fw:hover { transform:scale(1.1); }
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+@keyframes waPulse {
+  0%,100%{box-shadow:0 6px 24px rgba(37,211,102,0.42)}
+  50%{box-shadow:0 6px 40px rgba(37,211,102,0.7)}
+}
+.reveal { opacity:0; transform:translateY(22px); transition:opacity .65s ease,transform .65s ease; }
+.reveal.show { opacity:1; transform:translateY(0); }
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:900px) {
+  .hero-wrap { grid-template-columns:1fr; }
+  .hero-right { display:none; }
+  .about-grid,.contact-wrap { grid-template-columns:1fr; }
+  .steps { grid-template-columns:1fr 1fr; }
+  .steps::before { display:none; }
+  .footer-top { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:640px) {
+  .nav-menu { display:none; }
+  .burger { display:flex; }
+  .nav-menu.open { display:flex; flex-direction:column; position:absolute; top:68px; left:0; right:0; background:#fff; padding:1.5rem 5%; box-shadow:0 10px 30px rgba(0,0,0,0.1); gap:1.2rem; }
+  .fg-2 { grid-template-columns:1fr; }
+  .about-cards { grid-template-columns:1fr 1fr; }
+  .footer-top { grid-template-columns:1fr; }
+  .steps { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a class="fw" href="https://wa.me/918595731396" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">PadhoBadho <span class="dot">·</span> <span class="tag">Delhi</span></a>
+  <ul class="nav-menu" id="navMenu">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#inquiry">Inquiry</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#inquiry" class="nav-cta">Register Free</a></li>
+  </ul>
+  <button class="burger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-circle1"></div>
+  <div class="hero-bg-circle2"></div>
+  <div class="hero-wrap">
+    <div class="hero-left">
+      <div class="hero-pill">Delhi's #1 Trusted Home Tuition Agency</div>
+      <h1 class="hero-h1">Expert Home Tutors<br>For Your <span class="hl">Child's Success</span></h1>
+      <p class="hero-p">PadhoBadho Delhi connects students with verified, experienced home tutors across Delhi. Class 1 to 12 — all subjects, all boards — quality learning at your doorstep.</p>
+      <div class="hero-btns">
+        <a href="#inquiry" class="btn-hero-primary">📝 Enroll Your Child</a>
+        <a href="#inquiry" class="btn-hero-outline">👨‍🏫 Join as Tutor</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><span class="hstat-n">50+</span><span class="hstat-l">Verified Tutors</span></div>
+        <div class="hstat"><span class="hstat-n">200+</span><span class="hstat-l">Students Enrolled</span></div>
+        <div class="hstat"><span class="hstat-n">1–12</span><span class="hstat-l">All Classes</span></div>
+        <div class="hstat"><span class="hstat-n">FREE</span><span class="hstat-l">Registration</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hero-card-icon">✅</div>
+        <div><h4>Verified & Trusted Teachers</h4><p>Every teacher is personally interviewed and ID verified before joining</p></div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">📍</div>
+        <div><h4>Teachers From Your Area</h4><p>We assign tutors from your colony or nearby locality</p></div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">⏰</div>
+        <div><h4>Flexible Timings</h4><p>Morning, afternoon or evening — classes at your preferred time</p></div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">💬</div>
+        <div><h4>24/7 WhatsApp Support</h4><p>Our team is always available to assist you on WhatsApp</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid reveal">
+      <div class="about-visual">
+        <h3>About PadhoBadho Delhi</h3>
+        <p>We are Delhi's most trusted home tuition agency. Our mission is simple — find the RIGHT teacher for your child, verified, experienced, and from your local area.</p>
+        <p>Launched in April 2026, PadhoBadho Delhi has quickly become the go-to agency for home tutoring across Delhi.</p>
+        <div class="ck-list">
+          <div class="ck"><span class="ck-dot">✓</span> All teachers personally interviewed and verified</div>
+          <div class="ck"><span class="ck-dot">✓</span> CBSE, ICSE and State Board specialists</div>
+          <div class="ck"><span class="ck-dot">✓</span> Teachers from your own local area</div>
+          <div class="ck"><span class="ck-dot">✓</span> Flexible morning to night timings</div>
+          <div class="ck"><span class="ck-dot">✓</span> Regular progress updates to parents</div>
+          <div class="ck"><span class="ck-dot">✓</span> Free teacher replacement guarantee</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="sec-badge">Who Are We</span>
+        <h2 class="sec-h">Delhi's Most <span>Reliable</span> Tuition Agency</h2>
+        <p>PadhoBadho Delhi is a professional home tuition agency that bridges the gap between students and expert tutors. We handle the entire process — from finding the right teacher to regular follow-ups.</p>
+        <p>You tell us your requirements. We find the best-matched, verified teacher from your area. Learning begins at your home, on your schedule, at your comfort.</p>
+        <div class="about-cards">
+          <div class="acard"><div class="acard-icon">✅</div><h4>Verified Tutors</h4><p>ID and document checked</p></div>
+          <div class="acard"><div class="acard-icon">🏠</div><h4>Home Visit</h4><p>Teacher comes to you</p></div>
+          <div class="acard"><div class="acard-icon">💰</div><h4>Affordable</h4><p>Home Tuition</p></div>
+          <div class="acard"><div class="acard-icon">🔄</div><h4>Free Replacement</h4><p>No questions asked</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="sec-center reveal">
+      <span class="sec-badge">Our Services</span>
+      <h2 class="sec-h">Subjects We <span>Cover</span></h2>
+      <p class="sec-p">From Class 1 basics to competitive exam preparation — expert tutors for every subject and level.</p>
+    </div>
+    <div class="svc-grid reveal">
+      <div class="svc"><span class="svc-emoji">🔢</span><h3>Mathematics</h3><p>Expert math tutors for Class 1–12. Strong concept building for CBSE, ICSE and State Board students.</p><span class="svc-badge">Class 1 to 12</span></div>
+      <div class="svc"><span class="svc-emoji">🔬</span><h3>Science (PCB / PCM)</h3><p>Physics, Chemistry and Biology for Class 6–12. Diagrams, concepts and board exam focused preparation.</p><span class="svc-badge">Class 6 to 12</span></div>
+      <div class="svc"><span class="svc-emoji">📖</span><h3>English</h3><p>Grammar, comprehension, essay writing and spoken English — all classes and all boards covered.</p><span class="svc-badge">Class 1 to 12</span></div>
+      <div class="svc"><span class="svc-emoji">🌺</span><h3>Hindi</h3><p>Hindi grammar, literature and essay writing for all classes. Board exam preparation included.</p><span class="svc-badge">Class 1 to 12</span></div>
+      <div class="svc"><span class="svc-emoji">🏆</span><h3>Competitive Exams</h3><p>IIT-JEE, NEET, NDA and other entrance exam coaching by highly experienced mentors.</p><span class="svc-badge">All Boards</span></div>
+      <div class="svc"><span class="svc-emoji">💻</span><h3>Computer Science</h3><p>Python, C++, HTML and computer fundamentals for Class 6–12 as per school curriculum.</p><span class="svc-badge">Class 6 to 12</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="section">
+  <div class="container">
+    <div class="sec-center reveal">
+      <span class="sec-badge">Why Choose Us</span>
+      <h2 class="sec-h">Why <span>PadhoBadho Delhi</span>?</h2>
+      <p class="sec-p">What makes us different from every other tuition service in Delhi.</p>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-c"><div class="why-icon">🔍</div><h3>Verified Teachers</h3><p>Every tutor is ID-verified, document-checked and personally interviewed before joining our panel.</p></div>
+      <div class="why-c"><div class="why-icon">📍</div><h3>Local Area Tutors</h3><p>We assign teachers from your own colony or nearby area — no long travel, quick to start.</p></div>
+      <div class="why-c"><div class="why-icon">⏰</div><h3>Flexible Schedule</h3><p>Morning, afternoon or evening — classes scheduled entirely at the time that suits your child.</p></div>
+      <div class="why-c"><div class="why-icon">💬</div><h3>Parent Updates</h3><p>Regular progress reports sent directly to parents on WhatsApp every week.</p></div>
+      <div class="why-c"><div class="why-icon">🔄</div><h3>Free Replacement</h3><p>Not satisfied with your teacher? We replace immediately at absolutely no extra cost.</p></div>
+      <div class="why-c"><div class="why-icon">💰</div><h3>Transparent Fees</h3><p>No hidden charges. Clear, competitive pricing with no surprises — ever.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="section">
+  <div class="container">
+    <div class="sec-center reveal">
+      <span class="sec-badge">How It Works</span>
+      <h2 class="sec-h">Get a Tutor in <span>4 Simple Steps</span></h2>
+      <p class="sec-p">From inquiry to first class — the entire process takes less than 48 hours.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Submit Inquiry</h3>
+        <p>Fill the inquiry form with your subject, class, area and timing requirements.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>We Find Your Tutor</h3>
+        <p>Our team searches our verified teacher database and finds the best match for you.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>We Call You</h3>
+        <p>We contact you on WhatsApp within 24 hours to confirm the teacher and fee details.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Classes Begin!</h3>
+        <p>Your verified teacher visits your home and classes start on your preferred schedule.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INQUIRY FORMS -->
+<section id="inquiry" class="section">
+  <div class="container">
+    <div class="sec-center reveal">
+      <span class="sec-badge">Inquiry & Registration</span>
+      <h2 class="sec-h">Submit Your <span>Inquiry Today</span></h2>
+      <p class="sec-p">Student or teacher — fill the form and our team will contact you within 24 hours. Registration is completely FREE!</p>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('s')">🎓 Student Inquiry</button>
+      <button class="tab-btn" onclick="showTab('t')">👨‍🏫 Teacher Inquiry</button>
+    </div>
+
+    <!-- STUDENT INQUIRY -->
+    <div class="tab-panel active reveal" id="tab-s">
+      <div class="form-wrap">
+        <h2>Student Inquiry Form</h2>
+        <p class="fsub">Fill in your details and we will assign the best verified tutor for your child within 24 hours.</p>
+        <div class="f-note">📌 <strong>Note:</strong> Registration is 100% free. Our team will WhatsApp you to confirm details and assign a verified, local teacher immediately.</div>
+        <form onsubmit="formDone(event,'ss')">
+          <div class="fg-2">
+            <div class="fg"><label>Student Full Name *</label><input type="text" placeholder="Enter student name" required></div>
+            <div class="fg"><label>Current Class *</label>
+              <select required>
+                <option value="">Select Class</option>
+                <option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option>
+                <option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option>
+                <option>Class 11</option><option>Class 12</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg-2">
+            <div class="fg"><label>Parent / Guardian Name *</label><input type="text" placeholder="Enter parent name" required></div>
+            <div class="fg"><label>WhatsApp / Mobile *</label><input type="tel" placeholder="10-digit mobile number" required></div>
+          </div>
+          <div class="fg"><label>Home Address / Colony *</label><input type="text" placeholder="House no., street, colony, area, Delhi" required></div>
+          <div class="fg-2">
+            <div class="fg"><label>School Board</label>
+              <select><option>CBSE</option><option>ICSE</option><option>State Board</option><option>Other</option></select>
+            </div>
+            <div class="fg"><label>Preferred Timing</label>
+              <select><option>Morning (7–10 AM)</option><option>Afternoon (12–3 PM)</option><option>Evening (4–7 PM)</option><option>Night (7–9 PM)</option><option>Flexible</option></select>
+            </div>
+          </div>
+          <div class="fg-2">
+            <div class="fg"><label>Preferred Teacher Gender</label>
+              <select><option>No Preference</option><option>Male Teacher</option><option>Female Teacher</option></select>
+            </div>
+            <div class="fg"><label>Tuition Mode</label>
+              <select><option>Home Visit (Teacher Comes Home)</option><option>Online</option><option>Both</option></select>
+            </div>
+          </div>
+          <div class="fg"><label>Subjects Required *</label>
+            <div class="cb-wrap">
+              <label class="cb"><input type="checkbox"> Mathematics</label>
+              <label class="cb"><input type="checkbox"> Science</label>
+              <label class="cb"><input type="checkbox"> English</label>
+              <label class="cb"><input type="checkbox"> Hindi</label>
+              <label class="cb"><input type="checkbox"> Physics</label>
+              <label class="cb"><input type="checkbox"> Chemistry</label>
+              <label class="cb"><input type="checkbox"> Biology</label>
+              <label class="cb"><input type="checkbox"> Computer</label>
+              <label class="cb"><input type="checkbox"> Social Studies</label>
+              <label class="cb"><input type="checkbox"> All Subjects</label>
+            </div>
+          </div>
+          <div class="fg"><label>Monthly Budget (Per Subject)</label>
+            <select><option>Up to Rs. 1,500</option><option>Rs. 1,500 – Rs. 2,500</option><option>Rs. 2,500 – Rs. 4,000</option><option>Rs. 4,000+</option></select>
+          </div>
+          <div class="fg"><label>Special Requirements (Optional)</label>
+            <textarea placeholder="Weak topics, board exam prep, learning needs, etc."></textarea>
+          </div>
+          <button type="submit" class="f-submit">✅ Submit Student Inquiry — It's Free!</button>
+          <div class="f-success" id="ss">🎉 Inquiry submitted! Our team will WhatsApp you within 24 hours to assign the perfect tutor for your child!</div>
+        </form>
+      </div>
+    </div>
+
+    <!-- TEACHER INQUIRY -->
+    <div class="tab-panel reveal" id="tab-t">
+      <div class="form-wrap">
+        <h2>Teacher Inquiry Form</h2>
+        <p class="fsub">Join PadhoBadho Delhi and start earning by teaching students in your local area.</p>
+        <div class="f-note">📌 <strong>Important:</strong> Registration is free. Once you join, 60% of the first month's fees goes to the agency as an assignment fee. From the second month, your regular payment applies.</div>
+        <form onsubmit="formDone(event,'ts')">
+          <div class="fg-2">
+            <div class="fg"><label>Full Name *</label><input type="text" placeholder="Your full name" required></div>
+            <div class="fg"><label>WhatsApp / Mobile *</label><input type="tel" placeholder="10-digit mobile number" required></div>
+          </div>
+          <div class="fg-2">
+            <div class="fg"><label>Gender</label>
+              <select><option>Male</option><option>Female</option><option>Other</option></select>
+            </div>
+            <div class="fg"><label>Date of Birth</label><input type="date"></div>
+          </div>
+          <div class="fg-2">
+            <div class="fg"><label>Highest Qualification *</label>
+              <select required>
+                <option value="">Select</option>
+                <option>12th Pass</option><option>Graduation (BA/BSc/BCom)</option>
+                <option>Post Graduation</option><option>B.Ed</option><option>D.El.Ed / NTT</option><option>Other</option>
+              </select>
+            </div>
+            <div class="fg"><label>Teaching Experience</label>
+              <select><option>Fresher</option><option>Less than 1 Year</option><option>1–3 Years</option><option>3–5 Years</option><option>5+ Years</option></select>
+            </div>
+          </div>
+          <div class="fg"><label>Your Home Address / Area *</label><input type="text" placeholder="Colony, locality, Delhi" required></div>
+          <div class="fg"><label>Areas You Can Teach In *</label><input type="text" placeholder="Colonies or areas where you can go to teach" required></div>
+          <div class="fg"><label>Subjects You Can Teach *</label>
+            <div class="cb-wrap">
+              <label class="cb"><input type="checkbox"> Mathematics</label>
+              <label class="cb"><input type="checkbox"> Science</label>
+              <label class="cb"><input type="checkbox"> English</label>
+              <label class="cb"><input type="checkbox"> Hindi</label>
+              <label class="cb"><input type="checkbox"> Physics</label>
+              <label class="cb"><input type="checkbox"> Chemistry</label>
+              <label class="cb"><input type="checkbox"> Biology</label>
+              <label class="cb"><input type="checkbox"> Computer</label>
+              <label class="cb"><input type="checkbox"> Social Studies</label>
+            </div>
+          </div>
+          <div class="fg-2">
+            <div class="fg"><label>Class Level *</label>
+              <select required>
+                <option value="">Select</option>
+                <option>Class 1–5 (Primary)</option><option>Class 6–8 (Middle)</option>
+                <option>Class 9–10 (Secondary)</option><option>Class 11–12 (Senior)</option><option>All Classes</option>
+              </select>
+            </div>
+            <div class="fg"><label>Available Timing</label>
+              <select><option>Morning (7–11 AM)</option><option>Afternoon (12–3 PM)</option><option>Evening (4–7 PM)</option><option>Night (7–9 PM)</option><option>Flexible</option></select>
+            </div>
+          </div>
+          <div class="fg-2">
+            <div class="fg"><label>Expected Fees Per Student/Month</label>
+              <select><option>Rs. 1,000–1,500</option><option>Rs. 1,500–2,000</option><option>Rs. 2,000–3,000</option><option>Rs. 3,000–4,000</option><option>Above Rs. 4,000</option></select>
+            </div>
+            <div class="fg"><label>Teaching Mode</label>
+              <select><option>Home Visit (Go to Student)</option><option>Online</option><option>Both</option></select>
+            </div>
+          </div>
+          <div class="fg"><label>About Yourself (Optional)</label>
+            <textarea placeholder="Your teaching experience, best subjects, achievements..."></textarea>
+          </div>
+          <button type="submit" class="f-submit">✅ Submit Teacher Inquiry — It's Free!</button>
+          <div class="f-success" id="ts">🎉 Registration submitted! Our team will call you on WhatsApp within 24 hours. Please keep your Aadhaar and qualification documents ready for verification!</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="sec-center reveal">
+      <span class="sec-badge">Contact Us</span>
+      <h2 class="sec-h">Get In <span>Touch</span></h2>
+      <p class="sec-p">Have a question? We are always here to help. Call, WhatsApp or send us a message anytime!</p>
+    </div>
+    <div class="contact-wrap reveal">
+      <div class="contact-left">
+        <h3>Contact Information</h3>
+        <div class="ci">
+          <div class="ci-icon">📱</div>
+          <div class="ci-text"><h4>WhatsApp / Call</h4><p>+91 8595731396 / 8059141487</p><span>Mon – Sun, 9 AM – 9 PM</span></div>
+        </div>
+        <div class="ci">
+          <div class="ci-icon">📧</div>
+          <div class="ci-text"><h4>Email</h4><p>padhobadho9@gmail.com</p><span>Reply within 24 hours</span></div>
+        </div>
+        <div class="ci">
+          <div class="ci-icon">📍</div>
+          <div class="ci-text"><h4>Location</h4><p>Delhi, India</p><span>Serving all areas across Delhi</span></div>
+        </div>
+        <a href="https://wa.me/918595731396" target="_blank" class="wa-cta">💬 Chat on WhatsApp Now</a>
+      </div>
+      <div class="contact-right">
+        <h3>Send Us a Message</h3>
+        <form onsubmit="formDone(event,'cs')">
+          <div class="fg"><label>Your Name *</label><input type="text" placeholder="Enter your full name" required></div>
+          <div class="fg"><label>Mobile Number *</label><input type="tel" placeholder="10-digit number" required></div>
+          <div class="fg"><label>I Am A...</label>
+            <select><option>Parent (Looking for a Tutor)</option><option>Student (Looking for a Tutor)</option><option>Teacher (Want to Join)</option><option>Other</option></select>
+          </div>
+          <div class="fg"><label>Your Message *</label><textarea placeholder="How can we help you?" required></textarea></div>
+          <button type="submit" class="f-submit">📨 Send Message</button>
+          <div class="f-success" id="cs">✅ Message received! We will get back to you on WhatsApp very soon.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="f-brand">
+      <div class="f-logo">PadhoBadho <span>Delhi</span></div>
+      <p class="f-brand-p">Delhi's most trusted home tuition agency. Connecting students with verified, experienced teachers for Class 1 to 12. All subjects, all areas of Delhi.</p>
+      <p class="f-tagline">✨ Padho Aur Badho — Learn and Grow!</p>
+    </div>
+    <div class="f-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#inquiry">Student Inquiry</a></li>
+        <li><a href="#inquiry">Teacher Inquiry</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Subjects</h4>
+      <ul>
+        <li><a href="#">Mathematics</a></li>
+        <li><a href="#">Science (PCB/PCM)</a></li>
+        <li><a href="#">English</a></li>
+        <li><a href="#">Hindi</a></li>
+        <li><a href="#">Computer Science</a></li>
+        <li><a href="#">Competitive Exams</a></li>
+        <li><a href="#">Social Studies</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 PadhoBadho Delhi. All rights reserved.</p>
+    <p>Made with ❤️ for Delhi students</p>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// Mobile nav
+function toggleNav() {
+  document.getElementById('navMenu').classList.toggle('open');
+}
+document.querySelectorAll('.nav-menu a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navMenu').classList.remove('open'));
+});
+
+// Tab switch
+function showTab(id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn')[id === 's' ? 0 : 1].classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+// Form submit
+function formDone(e, id) {
+  e.preventDefault();
+  const el = document.getElementById(id);
+  el.style.display = 'block';
+  e.target.reset();
+  el.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  setTimeout(() => { el.style.display = 'none'; }, 7000);
+}
+
+// Scroll reveal
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+</script>
+</body>
+</html>
